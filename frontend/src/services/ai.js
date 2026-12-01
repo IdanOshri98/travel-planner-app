@@ -1,4 +1,4 @@
-import { API_BASE } from "../config";
+import { apiFetch } from "./api";
 
 function readReply(data) {
   const reply = data?.reply;
@@ -24,7 +24,7 @@ async function requestError(response, fallback) {
 
 async function safeFetch(url, options) {
   try {
-    return await fetch(url, options);
+    return await apiFetch(url, options);
   } catch {
     // fetch only throws when the server can't be reached at all
     throw new Error("Can't reach the server right now. Check your connection and try again.");
@@ -32,13 +32,13 @@ async function safeFetch(url, options) {
 }
 
 export async function fetchTravelFact() {
-  const response = await safeFetch(`${API_BASE}/ai/fact`);
+  const response = await safeFetch(`/ai/fact`);
   if (!response.ok) throw await requestError(response, "Couldn't load a new fact.");
   return readReply(await response.json());
 }
 
 export async function sendChatMessage({ message, mode, destination, messages }) {
-  const response = await safeFetch(`${API_BASE}/ai/chat`, {
+  const response = await safeFetch(`/ai/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ message, mode, destination, messages }),

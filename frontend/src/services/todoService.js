@@ -1,8 +1,8 @@
-import { API_BASE } from "../config";
+import { apiFetch } from "./api";
 
 
 export async function fetchTodos(tripId) {
-  const response = await fetch(`${API_BASE}/trips/${tripId}/todos`);
+  const response = await apiFetch(`/trips/${tripId}/todos`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch todos");
@@ -13,7 +13,7 @@ export async function fetchTodos(tripId) {
 
 
 export async function createTodo(tripId, text) {
-  const response = await fetch(`${API_BASE}/trips/${tripId}/todos`, {
+  const response = await apiFetch(`/trips/${tripId}/todos`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ text }),
@@ -27,7 +27,7 @@ export async function createTodo(tripId, text) {
 }
 
 export async function updateTodo(tripId, id, completed) {
-    const response = await fetch(`${API_BASE}/trips/${tripId}/todos/${id}`,
+    const response = await apiFetch(`/trips/${tripId}/todos/${id}`,
     {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -40,7 +40,7 @@ export async function updateTodo(tripId, id, completed) {
 }
 
 export async function removeTodo(tripId, id) {
-const response = await fetch(`${API_BASE}/trips/${tripId}/todos/${id}`,
+const response = await apiFetch(`/trips/${tripId}/todos/${id}`,
     {  method: 'DELETE'  } )
 
     if(!response.ok) throw new Error('Failed to delete todo')

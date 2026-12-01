@@ -12,6 +12,9 @@ import BudgetManagement from './components/pages/Budget';
 import TripCalendar from './components/pages/TripCalendar';
 import NewWordsPage from './components/pages/newWords';
 import NotFound from './components/pages/NotFound';
+import AuthPage from './components/pages/AuthPage';
+import AccountPage from './components/pages/AccountPage';
+import RequireAuth from './auth/RequireAuth';
 import ConversationMode from '@/components/pages/ConversationMode';
 import { useTrips } from './hooks/useTrips';
 import useToastStore from './store/useToastStore';
@@ -41,6 +44,7 @@ import "./styles/pages/calendar.css";
 import "./styles/pages/newWords.css";
 import "./styles/pages/homePage.css";
 import "./styles/pages/conversationMode.css";
+import "./styles/pages/auth.css";
 
 // Finds the trip named in the URL (/trips/:tripId/...) and renders the page
 // for it, or a loading / not-found state. Every trip page goes through here,
@@ -165,6 +169,16 @@ function App() {
         <Route
           path="/trips/:tripId/words"
           element={tripPage((trip) => <NewWordsPage trip={trip} onBack={backTo(trip)} />)}
+        />
+        <Route path="/login" element={<AuthPage mode="signin" />} />
+        <Route path="/signup" element={<AuthPage mode="signup" />} />
+        <Route
+          path="/account"
+          element={
+            <RequireAuth>
+              <AccountPage />
+            </RequireAuth>
+          }
         />
         <Route path="*" element={<NotFound />} />
       </Routes>

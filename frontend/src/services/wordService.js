@@ -1,8 +1,8 @@
-import { API_BASE } from "../config";
+import { apiFetch } from "./api";
 
 
 export async function fetchWords(tripId) {
-  const response = await fetch(`${API_BASE}/trips/${tripId}/words`);
+  const response = await apiFetch(`/trips/${tripId}/words`);
 
   if (!response.ok) {
     throw new Error("Failed to fetch words");
@@ -13,7 +13,7 @@ export async function fetchWords(tripId) {
 
 
 export async function createWord(tripId, word, translation) {
-  const response = await fetch(`${API_BASE}/trips/${tripId}/words`, {
+  const response = await apiFetch(`/trips/${tripId}/words`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ word, translation }),
@@ -27,7 +27,7 @@ export async function createWord(tripId, word, translation) {
 }
 
 export async function updateWordRating(tripId, id, rating) {
-    const response = await fetch(`${API_BASE}/trips/${tripId}/words/${id}`,
+    const response = await apiFetch(`/trips/${tripId}/words/${id}`,
     {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json' },
@@ -40,7 +40,7 @@ export async function updateWordRating(tripId, id, rating) {
 }
 
 export async function removeWord(tripId, id) {
-const response = await fetch(`${API_BASE}/trips/${tripId}/words/${id}`,
+const response = await apiFetch(`/trips/${tripId}/words/${id}`,
     {  method: 'DELETE'  } )
 
     if(!response.ok) throw new Error('Failed to delete word')

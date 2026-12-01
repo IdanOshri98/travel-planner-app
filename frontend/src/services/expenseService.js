@@ -1,7 +1,7 @@
-import { API_BASE } from "../config";
+import { apiFetch } from "./api";
 
 export async function fetchExpenses(tripId) {
-  const response = await fetch(`${API_BASE}/trips/${tripId}/expenses`);
+  const response = await apiFetch(`/trips/${tripId}/expenses`);
   if (!response.ok) {
     throw new Error("Failed to fetch expenses");
   }
@@ -9,7 +9,7 @@ export async function fetchExpenses(tripId) {
 }
 
 export async function createExpense(tripId, expenseData) {
-    const response = await fetch(`${API_BASE}/trips/${tripId}/expenses`, {
+    const response = await apiFetch(`/trips/${tripId}/expenses`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json'},
         body: JSON.stringify(expenseData)
@@ -20,7 +20,7 @@ export async function createExpense(tripId, expenseData) {
 }
 
 export async function updateExpense(tripId, expenseId, expenseData) {
-    const response = await fetch(`${API_BASE}/trips/${tripId}/expenses/${expenseId}`, {
+    const response = await apiFetch(`/trips/${tripId}/expenses/${expenseId}`, {
         method: 'PATCH',
         headers: { 'Content-Type': 'application/json'},
         body: JSON.stringify(expenseData)
@@ -31,14 +31,14 @@ export async function updateExpense(tripId, expenseId, expenseData) {
 }
 
 export async function removeExpense(tripId, expenseId) {
-    const response = await fetch(`${API_BASE}/trips/${tripId}/expenses/${expenseId}`,
+    const response = await apiFetch(`/trips/${tripId}/expenses/${expenseId}`,
         {  method: 'DELETE'  } )
 
     if(!response.ok) throw new Error('Failed to delete expense')
 }
 
 export async function fetchPayersSummary(tripId) {
-    const response = await fetch(`${API_BASE}/trips/${tripId}/payers`, {
+    const response = await apiFetch(`/trips/${tripId}/payers`, {
         method: 'GET',
         headers: { 'Content-Type': 'application/json'},
       })

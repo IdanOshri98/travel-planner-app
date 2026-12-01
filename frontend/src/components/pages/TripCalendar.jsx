@@ -4,7 +4,8 @@ import dayGridPlugin from "@fullcalendar/daygrid";
 import timeGridPlugin from "@fullcalendar/timegrid";
 import interactionPlugin from "@fullcalendar/interaction";
 import bootstrap5Plugin from "@fullcalendar/bootstrap5";
-import { API_BASE, DATA_MODE } from "../../config";
+import { DATA_MODE } from "../../config";
+import { apiFetch } from "../../services/api";
 import { loadEvents, saveEvents } from "../../utils/eventsStorage";
 import { parseTripDate, toISODate } from "../../utils/dates";
 import useToastStore from "../../store/useToastStore";
@@ -59,7 +60,7 @@ export default function TripCalendar({ trip, onBack }) {
       return;
     }
 
-    fetch(`${API_BASE}/trips/${tripId}/events`)
+    apiFetch(`/trips/${tripId}/events`)
       .then((res) => {
         if (!res.ok) throw new Error(`GET events failed: ${res.status}`);
         return res.json();
@@ -115,7 +116,7 @@ export default function TripCalendar({ trip, onBack }) {
     }
 
     try {
-      const res = await fetch(`${API_BASE}/trips/${tripId}/events`, {
+      const res = await apiFetch(`/trips/${tripId}/events`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(createdEvent),
@@ -141,7 +142,7 @@ export default function TripCalendar({ trip, onBack }) {
     }
 
     try {
-      const res = await fetch(`${API_BASE}/trips/${tripId}/events/${id}`, { method: "DELETE" });
+      const res = await apiFetch(`/trips/${tripId}/events/${id}`, { method: "DELETE" });
       if (!res.ok) throw new Error(`DELETE event failed: ${res.status}`);
       setEvents((prev) => prev.filter((e) => e.id !== id));
       return true;

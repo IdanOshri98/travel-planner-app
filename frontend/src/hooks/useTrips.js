@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { API_BASE, DATA_MODE } from '@/config';
+import { DATA_MODE } from '@/config';
+import { apiFetch } from '@/services/api';
 import { loadTrips, saveTrips } from '@/utils/tripsStorage';
 
 // Everything else saved for a trip in demo mode. Removed together with the
@@ -24,7 +25,7 @@ export function useTrips() {
   useEffect(() => {
     if (DATA_MODE === 'demo') return;
 
-    fetch(`${API_BASE}/trips`)
+    apiFetch(`/trips`)
       .then((res) => {
         if (!res.ok) throw new Error('Failed to fetch trips');
         return res.json();
@@ -53,7 +54,7 @@ export function useTrips() {
 
     try {
       // Send new trip data to the backend API
-      const response = await fetch(`${API_BASE}/trips`, {
+      const response = await apiFetch(`/trips`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -89,7 +90,7 @@ export function useTrips() {
     }
 
     try {
-      const response = await fetch(`${API_BASE}/trips/${id}`, {
+      const response = await apiFetch(`/trips/${id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json'
@@ -122,7 +123,7 @@ export function useTrips() {
     }
 
     try{
-      const response = await fetch(`${API_BASE}/trips/${id}`, {
+      const response = await apiFetch(`/trips/${id}`, {
         method: 'DELETE'
       });
 
