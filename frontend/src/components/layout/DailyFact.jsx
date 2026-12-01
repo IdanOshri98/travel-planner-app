@@ -1,51 +1,42 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { fetchTravelFact } from "@/services/ai";
 import { facts } from "../../store/facts";
 
+const randomLocalFact = () => facts[Math.floor(Math.random() * facts.length)];
 
 function DailyFact() {
-  const [factData, setFactData] = useState(null);
-  const [loading, setLoading] = useState(true);
+  // The first fact comes from the local list, so the card shows instantly.
+  const [fact, setFact] = useState(randomLocalFact);
+  const [loading, setLoading] = useState(false);
+  const [note, setNote] = useState("");
 
-
-  useEffect(() => {
-        loadFact();
-    }, []);
-
-    async function loadFact() {
-        try {
-            setLoading(true);
-
-            if( Math.random() < 0.9 ) {
-                const randomFact = facts[Math.floor(Math.random() * facts.length)];
-                setFactData(randomFact);
-            }else{
-                const data = await fetchTravelFact();
-                const newFact = data.fact;
-                setFactData(newFact);
-            }
-           
-        } catch (err) {
-            console.error(err);
-            setFactData(facts[Math.floor(Math.random() * facts.length)]);
-        } finally {
-            setLoading(false);
-        }
+  async function loadNewFact() {
+    setLoading(true);
+    setNote("");
+    try {
+      setFact(await fetchTravelFact());
+    } catch (err) {
+      console.error(err);
+      // Fall back to a local fact, and say so quietly instead of showing an error.
+      setFact(randomLocalFact());
+      setNote("Showing a saved fact. The AI fact service isn't available right now.");
+    } finally {
+      setLoading(false);
     }
+  }
 
-    if (loading) return <p>Loading fact...</p>;
-
-    return (
-        <div className="fact-card">
-            <h3>Did you know?</h3>
-
-            <p>
-                {factData}
-            </p>
-
-            <button onClick={loadFact}>New Fact</button>
-        </div>
-    );
+  return (
+    <section className="fact-card" aria-labelledby="fact-heading" aria-busy={loading}>
+      <div className="fact-text">
+        <h2 id="fact-heading">Did you know?</h2>
+        <p>{fact}</p>
+        {note && <p className="fact-note">{note}</p>}
+      </div>
+      <button type="button" className="btn btn-ghost btn-sm" onClick={loadNewFact} disabled={loading}>
+        {loading ? "Loading…" : "New fact"}
+      </button>
+    </section>
+  );
 }
 
 export default DailyFact;

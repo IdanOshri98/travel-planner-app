@@ -1,6 +1,6 @@
 let trips = [
-    { id: 1, destination: 'Thailand', todos: [], expenses: [], payers: [] , words: []},
-    { id: 2, destination: 'Mexico', todos: [], expenses: [], payers: [] , words: []}
+    { id: 1, destination: 'Thailand', todos: [], expenses: [], payers: [] , words: [], events: []},
+    { id: 2, destination: 'Mexico', todos: [], expenses: [], payers: [] , words: [], events: []}
 ];
 
 export function getTrips() {
@@ -25,10 +25,6 @@ export function nextTodoId(trip) {
 
 export function nextExpenseId(trip) {
   return trip.expenses.length ? Math.max(...trip.expenses.map(e => e.id)) + 1 : 1;
-}
-
-export function setPayers(payers) {
-  setPayers(payers);
 }
 
 export function nextWordId(trip){
